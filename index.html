@@ -511,7 +511,10 @@ button.wk__card{ width:100%; text-align:left; font:inherit; color:inherit; curso
   background:rgba(255,255,255,.03); font-size:.72rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase;
   white-space:nowrap; transition:border-color .3s, background .3s }
 .chip:hover{ border-color:rgba(255,255,255,.4); background:rgba(255,255,255,.07) }
-.chip svg{ width:1.05rem; height:1.05rem; flex:none }
+.chip img{ width:1.4rem; height:1.4rem; flex:none; margin-block:-.2rem; border-radius:22%; box-shadow:0 0 0 1px rgba(255,255,255,.16) }
+.chip img.bare{ border-radius:0; box-shadow:none }
+.chip img.round{ border-radius:50%; box-shadow:none }
+.chip svg{ width:1.35rem; height:1.35rem; margin-block:-.2rem; flex:none }
 
 /* ══════ CONTACT ══════ */
 #contact{ padding:clamp(4rem,10vh,7rem) 0 clamp(3rem,6vh,4rem) }
@@ -590,14 +593,8 @@ footer{ padding:0 0 clamp(2rem,5vh,3rem) }
   <symbol id="i-rt" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-smile" viewBox="0 0 40 20"><path d="M2 2c4 12 14 16 18 16S34 14 38 2" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol>
 
-  <symbol id="t-html" viewBox="0 0 24 24"><path fill="#E34F26" d="M2.5 1.5h19l-1.73 19.5L12 23l-7.77-2L2.5 1.5z"/><path fill="#EF652A" d="M12 3.2v18.1l6.28-1.74L19.68 3.2H12z"/></symbol>
-  <symbol id="t-css" viewBox="0 0 24 24"><path fill="#1572B6" d="M2.5 1.5h19l-1.73 19.5L12 23l-7.77-2L2.5 1.5z"/><path fill="#33A9DC" d="M12 3.2v18.1l6.28-1.74L19.68 3.2H12z"/></symbol>
-  <symbol id="t-js" viewBox="0 0 24 24"><rect width="24" height="24" rx="3" fill="#F7DF1E"/><path d="M10.6 11v6.6c0 1.6-.8 2.4-2.2 2.4-1.200 0-1.900-.6-2.300-1.400M18.300 12.700c-.5-.9-1.200-1.300-2.200-1.300-1.200 0-2 .6-2 1.600 0 2.500 4.500 1.500 4.500 4.300 0 1.500-1.100 2.500-2.700 2.500-1.300 0-2.300-.6-2.800-1.700" fill="none" stroke="#0D1117" stroke-width="1.8"/></symbol>
-  <symbol id="t-canva" viewBox="0 0 24 24"><defs><linearGradient id="cvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19C3CC"/><stop offset="1" stop-color="#7A35E8"/></linearGradient></defs><circle cx="12" cy="12" r="11" fill="url(#cvg)"/></symbol>
   <symbol id="t-figma" viewBox="0 0 24 36"><path fill="#F24E1E" d="M6 0h6v12H6a6 6 0 0 1 0-12z"/><path fill="#FF7262" d="M12 0h6a6 6 0 0 1 0 12h-6z"/><path fill="#A259FF" d="M6 12h6v12H6a6 6 0 0 1 0-12z"/><path fill="#0ACF83" d="M6 24h6v6a6 6 0 1 1-6-6z"/><circle cx="18" cy="18" r="6" fill="#1ABCFE"/></symbol>
   <symbol id="t-webflow" viewBox="0 0 36 24"><path fill="#146EF5" d="M36 3 26.4 21h-5.9l4-7.6h-.18c-3.3 4.3-8.25 7.1-15.2 7.6L13 13.6h-.2C9.6 17.7 5.6 20.4.3 21L4.9 3h5.5L6.3 12.2h.2C10 8.1 14.3 5.2 19.6 3h5.1l-4 9.2h.2C24.4 8 28.7 5 34 3z"/></symbol>
-  <symbol id="t-pbi" viewBox="0 0 24 24"><rect width="24" height="24" rx="3" fill="#F2C811"/><path fill="#0D1117" d="M5 15h3v5H5zm5.5-5h3v10h-3zM16 5h3v15h-3z"/></symbol>
-  <symbol id="t-tableau" viewBox="0 0 24 24"><path fill="#E97627" d="M11.2 3h1.6v3h2.8v1.5h-2.8v3h-1.6v-3H8.4V6h2.8z"/><path fill="#4E79A7" d="M11.2 13.5h1.6v3.2h3v1.6h-3V21h-1.6v-2.7h-3v-1.6h3z"/></symbol>
 </defs></svg>
 
 <div id="loader">
@@ -1111,24 +1108,32 @@ footer{ padding:0 0 clamp(2rem,5vh,3rem) }
     </div>
     <div class="marq">
       <div class="marq__row" data-marq>
-        <span class="chip"><svg><use href="#t-canva"/></svg>Canva</span>
+        <span class="chip"><img class="round" src="assets/tools/canva.webp" alt="" width="112" height="112" />Canva</span>
         <span class="chip"><svg><use href="#t-figma"/></svg>Figma</span>
+        <span class="chip"><img src="assets/tools/photoshop.webp" alt="" width="112" height="112" />Photoshop</span>
+        <span class="chip"><img src="assets/tools/illustrator.webp" alt="" width="112" height="112" />Illustrator</span>
+        <span class="chip"><img src="assets/tools/indesign.webp" alt="" width="112" height="112" />InDesign</span>
+        <span class="chip"><img src="assets/tools/after-effects.webp" alt="" width="112" height="112" />After Effects</span>
         <span class="chip"><svg><use href="#t-webflow"/></svg>Webflow</span>
-        <span class="chip"><svg><use href="#t-html"/></svg>HTML</span>
-        <span class="chip"><svg><use href="#t-css"/></svg>CSS</span>
-        <span class="chip"><svg><use href="#t-js"/></svg>JavaScript</span>
-        <span class="chip"><svg><use href="#t-pbi"/></svg>Power BI</span>
-        <span class="chip"><svg><use href="#t-tableau"/></svg>Tableau</span>
+        <span class="chip"><img class="bare" src="assets/tools/html5.webp" alt="" width="112" height="112" />HTML</span>
+        <span class="chip"><img class="bare" src="assets/tools/css3.webp" alt="" width="112" height="112" />CSS</span>
+        <span class="chip"><img style="border-radius:8%" src="assets/tools/javascript.webp" alt="" width="112" height="112" />JavaScript</span>
+        <span class="chip"><img class="bare" src="assets/tools/power-bi.webp" alt="" width="112" height="112" />Power BI</span>
+        <span class="chip"><img class="bare" src="assets/tools/tableau.webp" alt="" width="112" height="112" />Tableau</span>
       </div>
       <div class="marq__row marq__row--rev" data-marq>
+        <span class="chip"><img src="assets/tools/after-effects.webp" alt="" width="112" height="112" />After Effects</span>
         <span class="chip"><svg><use href="#t-figma"/></svg>Figma</span>
-        <span class="chip"><svg><use href="#t-tableau"/></svg>Tableau</span>
-        <span class="chip"><svg><use href="#t-css"/></svg>CSS</span>
-        <span class="chip"><svg><use href="#t-canva"/></svg>Canva</span>
-        <span class="chip"><svg><use href="#t-pbi"/></svg>Power BI</span>
-        <span class="chip"><svg><use href="#t-js"/></svg>JavaScript</span>
+        <span class="chip"><img src="assets/tools/illustrator.webp" alt="" width="112" height="112" />Illustrator</span>
+        <span class="chip"><img class="bare" src="assets/tools/tableau.webp" alt="" width="112" height="112" />Tableau</span>
+        <span class="chip"><img class="bare" src="assets/tools/css3.webp" alt="" width="112" height="112" />CSS</span>
+        <span class="chip"><img src="assets/tools/photoshop.webp" alt="" width="112" height="112" />Photoshop</span>
+        <span class="chip"><img class="round" src="assets/tools/canva.webp" alt="" width="112" height="112" />Canva</span>
+        <span class="chip"><img src="assets/tools/indesign.webp" alt="" width="112" height="112" />InDesign</span>
+        <span class="chip"><img class="bare" src="assets/tools/power-bi.webp" alt="" width="112" height="112" />Power BI</span>
+        <span class="chip"><img style="border-radius:8%" src="assets/tools/javascript.webp" alt="" width="112" height="112" />JavaScript</span>
         <span class="chip"><svg><use href="#t-webflow"/></svg>Webflow</span>
-        <span class="chip"><svg><use href="#t-html"/></svg>HTML</span>
+        <span class="chip"><img class="bare" src="assets/tools/html5.webp" alt="" width="112" height="112" />HTML</span>
       </div>
     </div>
   </section>
