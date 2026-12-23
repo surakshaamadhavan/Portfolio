@@ -189,9 +189,6 @@ html.armed .rise.split.on .wd > i{ transform:none; opacity:1 }
   background:
     linear-gradient(98deg, rgba(232,234,237,.92) 0%, rgba(232,234,237,.62) 30%, rgba(232,234,237,.04) 55%, transparent 72%),
     linear-gradient(to top, rgba(232,234,237,.72) 0%, transparent 38%) }
-@media (max-width:700px){
-  .hero__scrim{ background:linear-gradient(to top, rgba(232,234,237,.96) 0%, rgba(232,234,237,.88) 40%, rgba(232,234,237,.5) 52%, transparent 66%) }
-}
 .hero__in{ position:relative; z-index:3; width:var(--shell); margin-inline:auto; padding-top:8rem }
 .hero__top{ display:flex; flex-wrap:wrap; gap:.7rem 1.6rem; align-items:center; margin-bottom:clamp(1.4rem,4vh,2.5rem) }
 #home h1{ font-weight:700; font-size:var(--d1); line-height:.9; letter-spacing:-.045em; text-transform:uppercase; max-width:13ch }
@@ -205,11 +202,27 @@ html.armed .rise.split.on .wd > i{ transform:none; opacity:1 }
 
 /* the picture box runs past the right edge, which moves the portrait and its
    paint canvas right together and leaves the name clear of her face */
-@media (min-width:900px){
+@media (min-width:900px), (orientation:landscape){
   .hero__media{ right:-17% }
   .hero__scrim::before{ content:""; position:absolute; inset:0 0 auto 0; height:8.5rem;
     background:linear-gradient(to bottom, rgba(232,234,237,.85), rgba(232,234,237,.55) 45%, transparent) }
   #head:not(.stuck) .hnav a{ color:var(--ink) }
+}
+
+/* phones and upright tablets: portrait on top, words underneath, so the name
+   never lands on her face however short the screen is */
+@media (max-width:899px) and (orientation:portrait){
+  #home{ display:block; padding-bottom:clamp(1.5rem,4vh,3rem) }
+  .hero__media{ position:relative; inset:auto; height:clamp(15rem, calc(100svh - 22rem), 42rem) }
+  .hero__media::after{ content:""; position:absolute; inset:auto 0 -1px 0; height:46%; pointer-events:none;
+    background:linear-gradient(to top, var(--paper) 4%, rgba(232,234,237,.82) 34%, transparent) }
+  .hero__scrim{ display:none }
+  .hero__in{ padding-top:0; margin-top:-3.6rem }
+  .hero__top{ margin-bottom:.9rem }
+  #home h1{ font-size:clamp(2.6rem,12.4vw,6rem) }
+  .hero__sub{ margin-top:1rem }
+  .hero__cta{ margin-top:1.4rem }
+  .hero__cta .pill{ gap:.6rem; padding-left:1.15rem }
 }
 
 /* ══════ ABOUT ══════ */
@@ -230,6 +243,8 @@ html.armed .rise.split.on .wd > i{ transform:none; opacity:1 }
   .ab__body{ gap:2.6rem }
   .ab__body .lede{ font-size:clamp(1.25rem,1.75vw,1.6rem); line-height:1.5 }
 }
+
+@media (min-width:600px) and (max-width:899px){ .ab__grid{ grid-template-columns:15rem minmax(0,1fr); align-items:start } }
 
 .socials{ display:flex; gap:.45rem }
 .socials a{ display:grid; place-items:center; width:2.4rem; height:2.4rem; border:1px solid var(--line); border-radius:50%;
@@ -253,7 +268,7 @@ html.armed .rise.split.on .wd > i{ transform:none; opacity:1 }
   transform:translateY(var(--pStrip,0px)) }
 .band__strip span{ background:var(--trace); color:#fff; font-size:.7rem; font-weight:500;
   letter-spacing:.2em; text-transform:uppercase; padding:.6rem 1.15rem; border-radius:9999px }
-@media (max-width:700px){
+@media (max-width:899px) and (orientation:portrait){
   .band__stage{ min-height:92vw }
   .band__cut{ width:42vw }
   .band__word--top{ font-size:20vw }
